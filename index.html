@@ -240,6 +240,17 @@ input[type=text],textarea,select{font:inherit;color:var(--fg);background:var(--b
   .t1{left:46%;top:8%}.t2{right:6%;top:70%}.t3{right:30%;top:80%}.t4{left:58%;top:12%}.t5{right:4%;top:8%;left:auto}
 }
 
+/* 本人確認（動画） */
+.vid-grid{display:grid;gap:14px}
+.vid-ids{display:grid;gap:12px}
+.vid-steps{margin:6px 0 4px;padding-left:1.4em;display:grid;gap:6px}
+.vid-steps li small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.vid-tip{font-size:.84rem;color:var(--muted);background:var(--mist);border-radius:12px;padding:8px 12px;margin-top:6px}
+.vid-open{display:grid;gap:6px;margin:8px 0}
+.vid-open small{color:var(--muted);font-size:.8rem}
+.vid-check{display:flex;align-items:center;gap:10px;font-weight:700;margin:6px 0}
+.vid-check input{width:22px;height:22px;flex:none}
+
 /* mentor match */
 .mentors{display:grid;gap:12px}
 .mentor{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,var(--card),var(--peach));border:1.5px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:20px;padding:14px;animation:float-in .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--k,0) * 160ms)}
@@ -484,6 +495,11 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
 .done-actions{display:grid;gap:10px}
 /* ---------- パソコン(広い画面)用: スクロールせず1画面に収める ---------- */
 @media (min-width:960px) and (min-height:560px){
+  @media (max-height:790px){.vid-grid .card{padding-block:12px;gap:6px}.vid-ids .field{gap:3px}.vid-check{margin:2px 0}.vid-open small{font-size:.74rem;line-height:1.4}}
+  .vid-ids{grid-template-columns:3fr 2fr;gap:10px;align-items:start}
+  .vid-open{margin:4px 0}
+  .vid-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .vid-tip{font-size:.8rem}
   .done-grid{max-width:1040px;grid-template-columns:1fr 1fr;align-items:start}
   .mentors.compact{grid-template-columns:1fr;gap:8px}
   .rec-card .lead{display:none}
@@ -803,23 +819,41 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
 <!-- 6 -->
 <section class="step" data-name="確認クイズ" hidden>
   <div class="stephead"><span class="num" aria-hidden="true">06</span><div><p class="eyebrow">GATE 06</p><h2>確認クイズ</h2></div></div>
-  <p class="lead">こんなとき、どうする？ 全問正解でDiscord IDを送れるようになります。間違えても何度でも選び直せます。</p>
+  <p class="lead">こんなとき、どうする？ 全問正解で本人確認の動画を出せるようになります。間違えても何度でも選び直せます。</p>
   <div class="slide-mount" id="quiz"></div>
 </section>
 
 <!-- 7 -->
-<section class="step" data-name="Discord IDを送る" hidden>
-  <div class="stephead"><span class="num" aria-hidden="true">GO</span><div><p class="eyebrow">FINAL GATE</p><h2>Discord IDを送ろう</h2></div></div>
-  <p>運営がこのIDでDiscordを検索して、チャンネルの権限を付けます。表示名ではなく、プロフィールの名前の下にある英数字のIDを入力してください。</p>
+<section class="step" data-name="本人確認" hidden>
+  <div class="stephead"><span class="num" aria-hidden="true">GO</span><div><p class="eyebrow">FINAL GATE</p><h2>本人確認の動画を出そう</h2></div></div>
+  <p>みんなの留学部は<b>学生限定</b>のコミュニティです。ミーティングに出られなかった人は、<b>30秒の自己紹介動画</b>で本人確認をします。運営が動画を見て確認し、Discordの権限を付けます。</p>
+  <div class="vid-grid">
+  <div class="card vid-card">
+    <h3>動画で話すこと（30秒）</h3>
+    <ol class="vid-steps">
+      <li><b>名前と学校・学年</b>を言う</li>
+      <li><b>学生証</b>をカメラに見せる <small>学生番号は指で隠してOK。氏名・学校名・有効期限が見えれば十分です</small></li>
+      <li><b>留学で挑戦したいこと</b>を一言</li>
+    </ol>
+    <p class="vid-tip">スマホの縦撮影でOK。明るい場所で、顔と学生証が両方映るように。動画は本人確認のためだけに使い、確認が済んだら削除します。</p>
+  </div>
   <form class="card" id="submitForm" novalidate>
-    <label class="field" for="discordId">Discord ID <small>例: iz.sara.one_98902（Discordアプリでアイコンをタップすると表示されます）</small>
+    <div class="vid-ids">
+    <label class="field" for="discordId">Discord ID <small>例: iz.sara.one_98902（アイコンをタップすると表示）</small>
       <input type="text" id="discordId" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your.discord_id"></label>
-    <label class="field" for="displayName">サーバーでの表示名 <small>任意。運営が見つけやすくなります</small>
+    <label class="field" for="displayName">表示名 <small>任意。見つけやすくなります</small>
       <input type="text" id="displayName" placeholder="例: sara"></label>
+    </div>
+    <div class="vid-open">
+      <button class="btn accent" type="button" id="openForm"><i data-lucide="video"></i>提出フォームを開く（動画をアップ）</button>
+      <small>Googleにログインして、動画をアップロードして送信してください。入力した内容は、フォームに自動で入ります。</small>
+    </div>
+    <label class="check vid-check"><input type="checkbox" id="sentCheck"> <span>フォームで、動画つきで提出しました</span></label>
     <p class="feedback ng" id="formMsg" aria-live="polite"></p>
-    <div><button class="btn accent" type="submit" id="sendBtn"><i data-lucide="send"></i>送信して搭乗する</button></div>
+    <div><button class="btn" type="submit" id="sendBtn"><i data-lucide="check"></i>提出しました</button></div>
   </form>
-  <p class="notice" id="previewNote" hidden>プレビュー版のため、送信先のGoogleフォームはまだつながっていません。送信すると完了画面だけ表示されます。</p>
+  </div>
+  <p class="notice" id="previewNote" hidden>プレビュー版のため、提出フォームのURLはまだ設定されていません。</p>
 </section>
 
 <!-- 8 -->
@@ -866,9 +900,11 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
    設定（運営が編集する場所）
    ===================================================================== */
 const CONFIG = {
-  // 送信先のGoogleフォーム（entry番号は README を参照）
+  // 提出フォーム（動画のアップロード欄つき）。サイトからは直接送らず、このフォームを開いて提出してもらいます。
+  // ファイルのアップロード欄があるフォームは、サイトからの直接送信ができないためです。
   form: {
-    action: "https://docs.google.com/forms/d/e/1FAIpQLSedTzCoYkJDSA0qQXbjn-nviuQ_5FizbeXDGO6HOFHMJdrZFQ/formResponse",
+    viewUrl: "https://docs.google.com/forms/d/e/1FAIpQLSedTzCoYkJDSA0qQXbjn-nviuQ_5FizbeXDGO6HOFHMJdrZFQ/viewform",
+    // フォームの質問の entry 番号（事前入力リンク用。READMEを参照）
     discordId: "entry.1510779405",
     displayName: "entry.951351487",
     nickname: "entry.1696208148"
@@ -1180,8 +1216,8 @@ function render(dir){
   next.hidden = i>=7; next.disabled = !!g;
   const lastCard = state.slide >= sl.length-1;
   next.textContent = !lastCard ? (i===0 && state.slide===0 ? "はじめる" : "次のカード")
-                   : i===0 ? "搭乗する" : i===LAST ? "Discord IDを送る" : "次のゲートへ";
-  if(i===7) $("previewNote").hidden = !!(CONFIG.form.action && CONFIG.form.discordId);
+                   : i===0 ? "搭乗する" : i===LAST ? "本人確認へ" : "次のゲートへ";
+  if(i===7) $("previewNote").hidden = !!CONFIG.form.viewUrl;
   if(i===8) renderDone();
 }
 let busy = false;
@@ -1488,25 +1524,31 @@ const quizSlides = QUIZ.map((item,k)=>{
 });
 $("quiz").replaceWith(...quizSlides);
 
-/* ---------- step 7: submit to Google Form ---------- */
-$("submitForm").addEventListener("submit", async e=>{
+/* ---------- step 7: 動画つきの提出フォームを開く ---------- */
+function cleanId(){ return $("discordId").value.trim().replace(/^@/,"").toLowerCase(); }
+function idOk(id){ return /^[a-z0-9._]{2,32}$/.test(id); }
+const ID_MSG = "Discord IDは2〜32文字の半角英小文字・数字・ピリオド・アンダースコアです。表示名ではなく、その下の英数字を入力してください。";
+function formUrl(id){
+  const f = CONFIG.form, q = [["usp","pp_url"]];
+  if(f.discordId) q.push([f.discordId, id]);
+  if(f.displayName && $("displayName").value.trim()) q.push([f.displayName, $("displayName").value.trim()]);
+  if(f.nickname && state.nick) q.push([f.nickname, state.nick]);
+  return f.viewUrl + "?" + q.map(([k,v])=> k + "=" + encodeURIComponent(v)).join("&");
+}
+$("openForm").addEventListener("click", ()=>{
+  const id = cleanId(), msg = $("formMsg");
+  if(!idOk(id)){ msg.textContent = ID_MSG; Sound.wrong(); $("discordId").focus(); return; }
+  if(!CONFIG.form.viewUrl){ msg.textContent = "提出フォームがまだ設定されていません。運営に連絡してください。"; return; }
+  msg.textContent = ""; Sound.pop();
+  window.open(formUrl(id), "_blank", "noopener");
+});
+$("submitForm").addEventListener("submit", e=>{
   e.preventDefault();
-  const id = $("discordId").value.trim().replace(/^@/,"").toLowerCase(), msg = $("formMsg");
-  if(!/^[a-z0-9._]{2,32}$/.test(id)){
-    msg.textContent = "Discord IDは2〜32文字の半角英小文字・数字・ピリオド・アンダースコアです。表示名ではなく、その下の英数字を入力してください。";
-    Sound.wrong(); $("discordId").focus(); return;
-  }
-  msg.textContent = ""; const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "送信中…";
-  const f = CONFIG.form;
-  if(f.action && f.discordId){
-    const fd = new FormData(); fd.append(f.discordId, id);
-    if(f.displayName) fd.append(f.displayName, $("displayName").value.trim());
-    if(f.nickname) fd.append(f.nickname, state.nick);
-    try{ await fetch(f.action, {method:"POST", mode:"no-cors", body:fd}); }
-    catch(err){ msg.textContent = "送信できませんでした。通信状況を確認して、もう一度送信してください。"; btn.disabled = false; btn.innerHTML = '<i data-lucide="send"></i>送信して搭乗する'; icons(); return; }
-  }
+  const id = cleanId(), msg = $("formMsg");
+  if(!idOk(id)){ msg.textContent = ID_MSG; Sound.wrong(); $("discordId").focus(); return; }
+  if(!$("sentCheck").checked){ msg.textContent = "提出フォームで動画を送ってから、チェックを入れてください。"; Sound.wrong(); return; }
+  msg.textContent = "";
   state.sent = {id, at:new Date().toISOString()}; state.step = 8; save(); render(); scrollTo({top:0});
-  btn.disabled = false; btn.innerHTML = '<i data-lucide="send"></i>送信して搭乗する'; icons();
   setTimeout(()=>{ Sound.stamp(); }, 1250); setTimeout(()=>{ Sound.cheer(); bigCelebrate(); }, 1350);
 });
 

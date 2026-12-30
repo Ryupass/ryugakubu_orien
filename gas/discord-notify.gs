@@ -11,7 +11,15 @@ function onFormSubmit(e) {
   if (!url) throw new Error('スクリプト プロパティ DISCORD_WEBHOOK_URL が未設定です');
 
   const answers = {};
+  const videos = [];
   e.response.getItemResponses().forEach(function (r) {
+    // ファイルのアップロード欄（動画）の回答は、DriveのファイルIDの配列で届く
+    if (r.getItem().getType() === FormApp.ItemType.FILE_UPLOAD) {
+      [].concat(r.getResponse() || []).forEach(function (fileId) {
+        videos.push('https://drive.google.com/file/d/' + fileId + '/view');
+      });
+      return;
+    }
     answers[r.getItem().getTitle()] = String(r.getResponse() || '').trim();
   });
   const pick = function (word) {
@@ -26,7 +34,8 @@ function onFormSubmit(e) {
     '🎓 オリエンテーション修了: **' + id + '**',
     display ? '表示名: ' + display : '',
     nick ? 'ニックネーム: ' + nick : '',
-    '→ Discordで検索して部員ロールを付けてください'
+    videos.length ? '🎥 本人確認の動画: ' + videos.join(' ') : '⚠️ 動画が添付されていません',
+    '→ 動画で学生であることを確認してから、Discordで検索して部員ロールを付けてください（確認後は動画を削除）'
   ].filter(String);
 
   UrlFetchApp.fetch(url, {
